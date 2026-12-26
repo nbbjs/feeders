@@ -1,0 +1,24 @@
+[
+  {
+    "stepTitle": "访问密码",
+    "items": [
+      {
+        "type": "tips",
+        "helpText": "修改 Feeders 访问密码；留空表示不修改。修改后所有已登录页面需要重新输入密码。"
+      },
+      {
+        "type": "password",
+        "field": "wizard_new_password",
+        "label": "新的访问密码（留空则不修改）",
+        "rules": [
+          { "min": 6, "message": "密码至少 6 位" }
+        ]
+      },
+      {
+        "type": "password",
+        "field": "wizard_new_password_confirm",
+        "label": "确认新的访问密码"
+      }
+    ]
+  }
+]

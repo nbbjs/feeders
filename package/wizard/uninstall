@@ -1,0 +1,23 @@
+[
+  {
+    "stepTitle": "卸载选项",
+    "items": [
+      {
+        "type": "select",
+        "field": "wizard_data_action",
+        "label": "Feeders 数据如何处理",
+        "initValue": "keep",
+        "options": [
+          {
+            "label": "保留数据（推荐）：视频目录、收藏、播放进度、缩略图与预览缓存都留着，重装后自动恢复",
+            "value": "keep"
+          },
+          {
+            "label": "删除数据：数据库、访问密码、收藏与进度、缩略图和预览缓存全部清空，无法找回",
+            "value": "delete"
+          }
+        ]
+      }
+    ]
+  }
+]

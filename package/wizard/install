@@ -1,0 +1,29 @@
+[
+  {
+    "stepTitle": "访问密码",
+    "items": [
+      {
+        "type": "tips",
+        "helpText": "Feeders 只允许单用户访问，每次打开应用都需要输入这个密码（忘记后可在应用设置里用本向导重置）。"
+      },
+      {
+        "type": "password",
+        "field": "wizard_password",
+        "label": "初始访问密码",
+        "rules": [
+          { "required": true, "message": "请设置访问密码" },
+          { "min": 6, "message": "密码至少 6 位" }
+        ]
+      },
+      {
+        "type": "password",
+        "field": "wizard_password_confirm",
+        "label": "确认访问密码",
+        "rules": [
+          { "required": true, "message": "请再次输入密码" },
+          { "min": 6, "message": "密码至少 6 位" }
+        ]
+      }
+    ]
+  }
+]

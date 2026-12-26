@@ -1,0 +1,48 @@
+#!/bin/bash
+# Queue the wizard password for the container to hash on next start.
+# 同时在容器首次拉起前把内嵌镜像 load 到本机 docker（离线自包含）。
+set -u
+
+DATA="${TRIM_PKGVAR:-/vol1/@appdata/feeders}"
+LOG="$DATA/install.log"
+mkdir -p "$DATA" 2>/dev/null
+log() { echo "[$(date '+%F %T')] install: $*" >>"$LOG" 2>/dev/null; }
+
+# 兜底：早期钩子未覆盖时再从已解压目录 load（幂等；失败不阻断密码流程）
+APP_DEST="${TRIM_APPDEST:-/var/apps/feeders}"
+source "$APP_DEST/cmd/ensure_image.sh" || source "$(dirname "$0")/ensure_image.sh" || true
+load_image_from_dest || log "ensure_image failed (容器可能无法启动)"
+
+pw="${wizard_password:-}"
+pw2="${wizard_password_confirm:-}"
+
+fail() {
+    log "ERROR: $1"
+    if [ -n "${TRIM_TEMP_LOGFILE:-}" ]; then
+        echo "$1" >"$TRIM_TEMP_LOGFILE"
+    fi
+    exit 1
+}
+
+if [ -z "$pw" ]; then
+    # reinstall/upgrade keeps existing password if wizard not provided
+    if [ -f "$DATA/auth.json" ]; then
+        unset wizard_password wizard_password_confirm
+        log "keep existing password"
+        exit 0
+    fi
+    fail "请设置至少 6 位访问密码"
+fi
+if [ "${#pw}" -lt 6 ]; then
+    fail "访问密码至少 6 位"
+fi
+if [ -n "$pw2" ] && [ "$pw" != "$pw2" ]; then
+    fail "两次输入的访问密码不一致"
+fi
+
+umask 077
+printf '%s' "$pw" > "$DATA/bootstrap_password" || fail "写入密码失败"
+chmod 600 "$DATA/bootstrap_password" 2>/dev/null
+unset wizard_password wizard_password_confirm
+log "bootstrap password queued"
+exit 0

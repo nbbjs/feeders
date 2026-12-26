@@ -1,0 +1,24 @@
+{
+    ".url": {
+        "feeders.main": {
+            "title": "Feeders",
+            "icon": "images/icon_{0}.png",
+            "type": "iframe",
+            "protocol": "",
+            "gatewayPrefix": "/app/feeders",
+            "gatewaySocket": "app.sock",
+            "url": "/app/feeders",
+            "allUsers": false
+        },
+        "feeders.direct": {
+            "title": "Feeders（直连 8388）",
+            "icon": "images/icon_{0}.png",
+            "type": "url",
+            "protocol": "http",
+            "port": "8388",
+            "url": "/",
+            "allUsers": false,
+            "noDisplay": true
+        }
+    }
+}

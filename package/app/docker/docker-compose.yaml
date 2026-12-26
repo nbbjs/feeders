@@ -1,0 +1,31 @@
+services:
+  feeders:
+    image: feeders:0.1.7
+    container_name: feeders
+    pull_policy: never
+    restart: unless-stopped
+    ports:
+      - "${TRIM_SERVICE_PORT:-8388}:8388"
+    environment:
+      - TZ=${TRIM_SYS_TIMEZONE:-Asia/Shanghai}
+      - FEEDERS_PORT=8388
+      - FEEDERS_DATA_DIR=/data
+      - FEEDERS_GATEWAY_SOCKET=/app/target/app.sock
+      - FEEDERS_GATEWAY_PREFIX=/app/feeders
+      - TRIM_API_TOKEN=${TRIM_API_TOKEN:-}
+      - TRIM_UID=${TRIM_UID:-1000}
+      - TRIM_GID=${TRIM_GID:-1000}
+    devices:
+      - /dev/dri:/dev/dri
+    volumes:
+      - "${TRIM_PKGVAR:-/vol1/@appdata/feeders}:/data"
+      - "${TRIM_APPDEST:-/var/apps/feeders}:/app/target"
+      - "/vol1:/media/vol1:ro"
+      - "/vol2:/media/vol2:ro"
+      - "/vol3:/media/vol3:ro"
+      - "/var/run/trim_open_gateway_apiscope.socket:/var/run/trim_open_gateway_apiscope.socket"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"

@@ -1,0 +1,39 @@
+#!/bin/bash
+# Feeders lifecycle entry (docker app).
+# 官方范式：容器由 fnOS 按 docker-project 资源统一拉起/停止，本脚本不主动 compose up/down。
+# start 仅做兜底镜像加载 + 网关注册；status 判定容器是否在运行。
+set -u
+
+APP_DEST="${TRIM_APPDEST:-/var/apps/feeders}"
+VAR="${TRIM_PKGVAR:-/vol1/@appdata/feeders}"
+LOG="$VAR/install.log"
+mkdir -p "$VAR" 2>/dev/null
+log() { echo "[$(date '+%F %T')] main: $*" >>"$LOG" 2>/dev/null; }
+
+CONTAINER_NAME="feeders"
+
+is_running() {
+    docker inspect "$CONTAINER_NAME" 2>/dev/null | grep -q '"Status": "running"'
+}
+
+case "${1:-}" in
+  start)
+    # 兜底：若早期钩子未覆盖或镜像缺失，再从已解压目录 load 一次（幂等）
+    source "$APP_DEST/cmd/ensure_image.sh" || source "$(dirname "$0")/ensure_image.sh" || true
+    load_image_from_dest || log "ensure_image 兜底失败"
+    if [ -x "$APP_DEST/cmd/gateway_register.sh" ]; then
+        ( setsid "$APP_DEST/cmd/gateway_register.sh" >>"$VAR/gateway.log" 2>&1 & ) || true
+    fi
+    exit 0
+    ;;
+  stop)
+    # 容器由系统停止，这里不主动 compose down，避免与系统编排冲突
+    exit 0
+    ;;
+  status)
+    is_running && exit 0 || exit 3
+    ;;
+  *)
+    exit 1
+    ;;
+esac

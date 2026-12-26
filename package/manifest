@@ -1,0 +1,17 @@
+appname               = feeders
+version               = 0.1.7
+display_name          = Feeders
+desc                  = 本地短视频刷播：读取 NAS 里的本地视频，上下滑刷流、收藏、续播、缩略图、按需转码
+platform              = x86
+source                = thirdparty
+maintainer            = feeders
+distributor           = feeders
+os_min_version        = 1.2.0401
+desktop_uidir         = ui
+desktop_applaunchname = feeders.main
+service_port          = 8388
+checkport             = true
+ctl_stop              = true
+micro_app             = true
+changelog             = v0.1.7 进度条支持点击/拖动跳转到对应进度，保留原有滑动手势
+checksum              = 25e5721cbb0856c4f4f50baf7d4afbc1

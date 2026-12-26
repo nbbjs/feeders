@@ -1,0 +1,9 @@
+#!/bin/bash
+# 安装最早钩子：容器首次拉起前把内嵌镜像 load 到本机 docker（离线自包含）。
+# 此时 app.tgz 尚未解压到 TRIM_APPDEST，直接从脚本同目录的 app.tgz 抽取镜像 tar 再 load。
+set -u
+HERE="$(dirname "$0")"
+# shellcheck source=/dev/null
+source "$HERE/ensure_image.sh" || true
+load_image_from_tgz || exit 1
+exit 0

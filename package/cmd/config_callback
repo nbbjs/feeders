@@ -1,0 +1,33 @@
+#!/bin/bash
+# Settings wizard: queue a new password (blank = keep current).
+set -u
+
+DATA="${TRIM_PKGVAR:-/vol1/@appdata/feeders}"
+LOG="$DATA/install.log"
+mkdir -p "$DATA" 2>/dev/null
+log() { echo "[$(date '+%F %T')] config: $*" >>"$LOG" 2>/dev/null; }
+
+pw="${wizard_new_password:-}"
+pw2="${wizard_new_password_confirm:-}"
+
+if [ -z "$pw" ]; then
+    log "no password change"
+    exit 0
+fi
+if [ "${#pw}" -lt 6 ]; then
+    log "ERROR: password too short"
+    [ -n "${TRIM_TEMP_LOGFILE:-}" ] && echo "访问密码至少 6 位" >"$TRIM_TEMP_LOGFILE"
+    exit 1
+fi
+if [ -n "$pw2" ] && [ "$pw" != "$pw2" ]; then
+    log "ERROR: password mismatch"
+    [ -n "${TRIM_TEMP_LOGFILE:-}" ] && echo "两次输入的访问密码不一致" >"$TRIM_TEMP_LOGFILE"
+    exit 1
+fi
+
+umask 077
+printf '%s' "$pw" > "$DATA/pending_password" || exit 1
+chmod 600 "$DATA/pending_password" 2>/dev/null
+unset wizard_new_password wizard_new_password_confirm
+log "pending password queued"
+exit 0

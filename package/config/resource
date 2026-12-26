@@ -1,0 +1,11 @@
+{
+    "docker-project": {
+        "projects": [
+            {
+                "name": "feeders",
+                "path": "docker"
+            }
+        ]
+    },
+    "api-scope": ["trim.file.sharedAccess"]
+}

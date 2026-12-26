@@ -1,0 +1,7 @@
+#!/bin/bash
+# 升级回调兜底：从已解压目录 load 新版本镜像（幂等）；不主动拉起容器。
+set -u
+APP_DEST="${TRIM_APPDEST:-/var/apps/feeders}"
+source "$APP_DEST/cmd/ensure_image.sh" || source "$(dirname "$0")/ensure_image.sh" || true
+load_image_from_dest || true
+exit 0

@@ -1,0 +1,31 @@
+#!/bin/bash
+# 卸载前回调
+# ------------------------------------------------------------------
+# 飞牛的卸载顺序是：点"卸载" → uninstall_init → 弹向导（wizard/uninstall）→
+# uninstall_callback → 删安装目录。
+# 所以在这一步把容器停掉，避免用户还在选"保留还是删数据"的时候，
+# 容器继续往即将被删的目录里写东西（也顺手把端口让出来）。
+set -u
+
+APPDIR="${TRIM_APPDEST:-/var/apps/feeders}"
+# 与 install_callback 一致：日志写在数据目录（卸载时安装目录可能已经没了）
+DATA="${TRIM_PKGVAR:-}"
+LOG=""
+if [ -n "$DATA" ] && [ -d "$DATA" ]; then
+    LOG="$DATA/install.log"
+elif [ -d "$APPDIR" ]; then
+    LOG="$APPDIR/install.log"
+fi
+log () {
+    [ -n "$LOG" ] || return 0
+    # 注意重定向顺序：2>/dev/null 必须写在 >> 前面，否则打开失败会刷到终端
+    printf '[%s] uninstall_init %s\n' "$(date '+%F %T')" "$*" 2>/dev/null >> "$LOG" || true
+}
+
+COMPOSE="$APPDIR/docker/docker-compose.yaml"
+log "卸载开始，停止容器"
+if [ -f "$COMPOSE" ]; then
+    docker compose -p feeders -f "$COMPOSE" down >>"$LOG" 2>&1 || true
+fi
+docker stop feeders >/dev/null 2>&1 || true
+exit 0

@@ -1,0 +1,8 @@
+{
+    "defaults": {
+        "run-as": "package"
+    },
+    "username": "docker-feeders",
+    "groupname": "docker-feeders",
+    "join-groups": ["video", "render", "docker"]
+}
