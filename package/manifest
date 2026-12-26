@@ -1,11 +1,13 @@
 appname               = feeders
 version               = 0.1.7
 display_name          = Feeders
-desc                  = 本地短视频刷播：读取 NAS 里的本地视频，上下滑刷流、收藏、续播、缩略图、按需转码
+desc                  = Feeders —— 装在飞牛 NAS 上的本地短视频刷播应用。<br>• 本地视频上下滑刷流、收藏、缩略图与 Range 原片直出，局域网直接播放<br>• 按需转码：浏览器不支持的编码自动转 MP4 并缓存本机，可选转码画质与编码器<br>• 自动播放下一个、随机播放、倍速调节，进度条支持点击或拖动跳转<br>• 支持断点续播、访问密码保护、飞牛共享目录授权与统一网关访问
 platform              = x86
 source                = thirdparty
-maintainer            = feeders
-distributor           = feeders
+maintainer            = 量子空间
+maintainer_url        = https://github.com/nbbjs
+distributor           = nbbjs
+distributor_url       = https://github.com/nbbjs
 os_min_version        = 1.2.0401
 desktop_uidir         = ui
 desktop_applaunchname = feeders.main
