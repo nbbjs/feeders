@@ -51,3 +51,7 @@ cd ../web && npm install && npm run dev
 
 - FPK：在飞牛「应用中心 → 手动安装」选择 `.fpk` 文件。
 - 独立 Docker：先 `docker load -i feeders-0.1.7-image.tar.gz`，再用 `Feeders-docker-compose.yml` 启动，默认端口 `8388`。
+
+## 隐私政策
+
+本应用的隐私政策见 [PRIVACY.md](./PRIVACY.md)。
